@@ -1,0 +1,271 @@
+/* styles.css - Updated with design enhancements */
+
+/* Reset and global styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* More modern font */
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f4f4; /* Light gray background for subtle texture */
+    background-image: linear-gradient(to bottom, #f4f4f4, #e9ecef); /* Gradient for depth */
+}
+
+/* Header with more style */
+header {
+    background-color: #ffc400; /* Vibrant blue */
+    color: #fff;
+    padding: 2rem 1rem; /* More padding for breathing room */
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    border-bottom: 3px solid #ffc400; /* Border for a polished look */
+}
+
+header h1 {
+    font-size: 2.5rem; /* Larger heading for impact */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2); /* Soft shadow for text */
+}
+
+/* Navigation bar with hover effects */
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+nav ul li {
+    margin: 0.5rem 1rem;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 0.5rem 1rem; /* Padding for button-like feel */
+    border-radius: 8px; /* Rounded corners */
+    position: relative;
+    overflow: hidden;
+    transition: background-color 220ms ease, transform 160ms ease, box-shadow 220ms ease, color 220ms ease;
+}
+
+/* Animated underline using pseudo-element */
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    left: 14%;
+    right: 14%;
+    bottom: 8px;
+    height: 3px;
+    background: rgba(255,255,255,0.95);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 300ms cubic-bezier(.2,.8,.2,1);
+    border-radius: 2px;
+}
+
+nav ul li a:hover {
+    background: rgba(255,255,255,0.06); /* subtle highlight */
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+}
+
+nav ul li a:hover::after {
+    transform: scaleX(1);
+}
+
+nav ul li a:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(255,196,0,0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    nav ul li a, nav ul li a::after, nav ul li a:hover {
+        transition: none !important;
+        transform: none !important;
+    }
+    nav ul li a::after { transform: none; }
+}
+
+/* Main Content with better spacing and cards */
+main {
+    padding: 2rem 1rem; /* Increased padding */
+    max-width: 1200px;
+    margin: 2rem auto 0; /* Push the white card down for better balance */
+    background-color: #fff;
+    border-radius: 10px; /* Rounded corners for a modern look */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Card-like shadow */
+}
+
+main h2 {
+    color: #ffc400;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid #ffc400; /* Underline for headings */
+    padding-bottom: 0.5rem;
+}
+
+main p, main ul, main li {
+    margin-bottom: 1rem;
+    font-size: 1.1rem; /* Slightly larger for readability */
+}
+
+main ul {
+    list-style: none; /* Remove bullets for custom style */
+    margin-left: 20px;
+}
+
+main ul li {
+    position: relative; /* For custom bullets */
+    padding-left: 1.5rem; /* Space for bullet */
+}
+
+main ul li::before {
+    content: '✔'; /* Custom bullet point */
+    color: #28a745; /* Green checkmark */
+    position: absolute;
+    left: 0;
+}
+
+/* Form styling for Contact page */
+form {
+    display: flex;
+    flex-direction: column;
+    max-width: 500px;
+    margin: 2rem auto;
+}
+
+form label {
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: #ffc400;
+}
+
+form input, form textarea, form button {
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+form button {
+    background-color: #ffc400;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+form button:hover {
+    background-color: #ffc400;
+}
+
+/* Footer styling */
+footer {
+    background-color: #ffc400;
+    color: #fff;
+    text-align: center;
+    padding: 1rem;
+    margin-top: 2rem;
+    border-top: 3px solid #ffc400;
+}
+
+/* Responsive Design - Keep it mobile-friendly */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem; /* Smaller on mobile */
+    }
+    
+    nav ul {
+        flex-direction: column;
+    }
+    
+    main {
+        padding: 1rem;
+        margin-top: 1.25rem; /* Slightly less top margin on smaller screens */
+    }
+    
+    form {
+        padding: 0 1rem;
+    }
+}
+
+/* Images and general extras */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1rem auto;
+    border-radius: 8px; /* Rounded images */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Shadow for images */
+}
+
+/* Thank-you overlay/message on contact form using :target */
+.thankyou {
+    display: none;
+    max-width: 700px;
+    margin: 1.5rem auto;
+    padding: 1.5rem;
+    background: linear-gradient(180deg, #fff, #fff);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    text-align: center;
+}
+.thankyou:target {
+    display: block;
+    animation: fadeIn 300ms ease;
+}
+.thankyou h3 { color: #28a745; margin-bottom: 0.5rem; }
+.thankyou p { color: #333; }
+.close-thanks { color: #ffc400; font-weight: 700; text-decoration: none; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Logo hover subtle animation */
+#school-logo:hover {
+    transform: translateY(-4px) scale(1.02);
+    transition: transform 220ms ease;
+}
+
+/* CSS-only expandable section */
+.expandable {
+    margin-top: 1.5rem;
+}
+.toggle-input { display: none; }
+.toggle-btn {
+    display: inline-block;
+    background: linear-gradient(90deg, #ffd54a, #ffc400);
+    color: #fff;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 220ms ease, transform 160ms ease;
+}
+.toggle-btn:active { transform: translateY(1px); }
+
+.toggle-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 400ms cubic-bezier(.2,.8,.2,1), padding 300ms ease;
+    padding: 0 0; /* collapsed padding */
+}
+.toggle-input:checked + .toggle-btn { background: linear-gradient(90deg, #ffc400, #ffb300); }
+.toggle-input:checked + .toggle-btn + .toggle-content {
+    max-height: 600px; /* large enough to show content */
+    padding: 1rem 0; /* add vertical padding when expanded */
+}
+
+/* Smooth button styles globally */
+button, .toggle-btn {
+    transition: box-shadow 180ms ease, transform 120ms ease;
+}

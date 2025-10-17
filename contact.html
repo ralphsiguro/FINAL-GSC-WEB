@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- For responsiveness -->
+    <title>GSC WEB - Contact</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <img id="school-logo" src="images/school-logo.png" alt="School Logo" class="logo">
+            <div class="brand">
+                <h1>Welcome to GoldenState College</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="members.html">Members</a></li>
+                    <li><a href="resources.html">Resources</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <main>  
+    <h2>Contact Us</h2>
+    <p>Email: school@example.com | Phone: (123) 456-7890</p>
+    <!-- Client-side thank-you: form navigates to #thankyou and CSS shows the message. -->
+    <form action="#thankyou" method="get"> <!-- Note: this does not send email by itself -->
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" required></textarea>
+        <button type="submit">Send</button>
+    </form>
+    
+    <!-- Thank-you message shown when URL fragment is #thankyou -->
+    <div id="thankyou" class="thankyou" role="status" aria-live="polite">
+        <h3>Thank you for reaching out!</h3>
+        <p>We received your message. Our team will review it and get back to you shortly.</p>
+        <p>If you need immediate assistance, please call the school at (912) 657-3555.</p>
+        <p><a href="#" class="close-thanks">Close</a></p>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2025 GoldenState College. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
